@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESCAPE MS - My Scenario, My Story</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Fredoka+One&display=swap');
+
+  :root {
+    --sky: #87CEEB;
+    --mint: #5BC8AF;
+    --coral: #FF7B7B;
+    --gold: #FFD700;
+    --peach: #FFB347;
+    --cream: #FFF9F0;
+    --card-bg: #FFFFFF;
+    --soft-purple: #C9A8F5;
+    --deep: #2C3E50;
+    --text: #3D3D3D;
+    --muted: #888;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(160deg, #b8f0e0 0%, #d4f5ff 40%, #e8f9ff 100%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ── LANDING ── */
+  #screen-landing {
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    background: linear-gradient(180deg, #6ECFFF 0%, #A8EFD4 60%, #C8F5B0 100%);
+    overflow: hidden;
+  }
+
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    animation: drift 18s ease-in-out infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .cloud1 { width: 120px; height: 35px; top: 8%; left: 5%; }
+  .cloud1::before { width: 55px; height: 55px; top: -28px; left: 15px; }
+  .cloud1::after { width: 40px; height: 40px; top: -18px; left: 50px; }
+  .cloud2 { width: 90px; height: 28px; top: 15%; right: 8%; animation-delay: -6s; }
+  .cloud2::before { width: 42px; height: 42px; top: -22px; left: 10px; }
+  .cloud2::after { width: 30px; height: 30px; top: -14px; left: 38px; }
+  .cloud3 { width: 70px; height: 22px; top: 5%; left: 40%; animation-delay: -12s; }
+  .cloud3::before { width: 32px; height: 32px; top: -18px; left: 8px; }
+  .cloud3::after { width: 25px; height: 25px; top: -12px; left: 28px; }
+  @keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(20px); } }
+
+  .stars-bg {
+    position: absolute; width: 100%; height: 100%; pointer-events: none;
+  }
+  .star-dot {
+    position: absolute; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+
+  .title-block { text-align: center; z-index: 10; }
+  .sub-eyebrow {
+    background: linear-gradient(90deg, var(--mint), #3EC6A0);
+    color: white;
+    font-size: 13px; font-weight: 700;
+    padding: 6px 20px; border-radius: 20px;
+    display: inline-block; margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(94,200,175,.4);
+    letter-spacing: 0.5px;
+  }
+  .logo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(64px, 12vw, 100px);
+    line-height: 1;
+    background: linear-gradient(135deg, #FF7B7B 0%, #FFB347 50%, #FFD700 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(255,100,80,.3));
+    letter-spacing: 2px;
+  }
+  .logo-sub {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--mint);
+    text-shadow: 0 3px 10px rgba(91,200,175,.4);
+    letter-spacing: 3px;
+  }
+  .logo-tagline {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: white;
+    background: linear-gradient(90deg, var(--mint), #3EC6A0);
+    padding: 5px 22px; border-radius: 20px;
+    display: inline-block; margin: 10px 0 20px;
+    box-shadow: 0 3px 10px rgba(91,200,175,.35);
+  }
+  .landing-desc {
+    font-size: 15px; color: #4a7a6a;
+    max-width: 380px;
+    line-height: 1.75;
+    margin: 0 auto 36px;
+    background: rgba(255,255,255,0.55);
+    padding: 16px 22px; border-radius: 18px;
+    backdrop-filter: blur(6px);
+  }
+  .key-icon {
+    font-size: 42px;
+    filter: drop-shadow(0 3px 8px rgba(255,165,0,.5));
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-15deg)} 50%{transform:translateY(-12px) rotate(10deg)} }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--coral) 0%, #FF5252 100%);
+    color: white; font-size: 20px; font-weight: 900;
+    border: none; padding: 18px 52px; border-radius: 50px;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(255,80,80,.4);
+    transition: all .2s; display: block; margin: 0 auto;
+    letter-spacing: 1px;
+  }
+  .btn-start:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,80,80,.5); }
+  .btn-start:active { transform: translateY(0); }
+
+  .features-row {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center; margin: 32px 0;
+    max-width: 600px;
+  }
+  .feat-chip {
+    background: rgba(255,255,255,.7);
+    border-radius: 40px;
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700;
+    color: var(--deep);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  }
+  .feat-chip span { font-size: 18px; }
+
+  /* ── STEP INDICATOR ── */
+  .step-bar {
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .step-pip {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px;
+    background: #e0e0e0; color: #aaa;
+    transition: all .3s;
+  }
+  .step-pip.done { background: var(--mint); color: white; }
+  .step-pip.active { background: var(--coral); color: white; box-shadow: 0 0 0 4px rgba(255,123,123,.25); }
+  .step-line { width: 40px; height: 3px; background: #e0e0e0; border-radius: 2px; transition: background .3s; }
+  .step-line.done { background: var(--mint); }
+  .step-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  /* ── CHARACTER CREATION ── */
+  #screen-character {
+    background: linear-gradient(160deg, #e8f9ff 0%, #d4f5ff 100%);
+  }
+  .page-header {
+    text-align: center; padding: 36px 20px 20px;
+  }
+  .page-badge {
+    background: linear-gradient(90deg, var(--coral), var(--peach));
+    color: white; font-size: 13px; font-weight: 700;
+    padding: 5px 18px; border-radius: 20px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .page-title {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900; color: var(--deep);
+    margin-bottom: 6px;
+  }
+  .page-sub { font-size: 14px; color: var(--muted); }
+
+  .char-form {
+    max-width: 700px; margin: 0 auto; padding: 0 20px 60px;
+  }
+
+  .form-section {
+    background: white; border-radius: 24px;
+    padding: 28px; margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  }
+  .form-section-title {
+    font-weight: 900; font-size: 17px; color: var(--deep);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .form-section-title .num {
+    background: linear-gradient(135deg, var(--coral), var(--peach));
+    color: white; width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900;
+  }
+
+  .name-input {
+    width: 100%; padding: 14px 20px;
+    border: 2.5px solid #e8e8e8; border-radius: 16px;
+    font-size: 18px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif;
+    outline: none; transition: border .2s;
+    background: #FAFAFA;
+  }
+  .name-input:focus { border-color: var(--mint); background: white; }
+
+  /* Personality radar */
+  .trait-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .trait-item label {
+    display: block; font-size: 13px; font-weight: 700;
+    color: var(--deep); margin-bottom: 6px;
+  }
+  .trait-slider {
+    width: 100%; accent-color: var(--mint); cursor: pointer;
+    height: 6px;
+  }
+  .trait-val {
+    float: right; font-size: 12px; color: var(--muted); font-weight: 700;
+  }
+
+  /* Appearance selectors */
+  .appear-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .appear-group label { font-size: 13px; font-weight: 700; color: var(--deep); display: block; margin-bottom: 8px; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 50%;
+    cursor: pointer; border: 3px solid transparent;
+    transition: all .15s;
+  }
+  .swatch.selected { border-color: var(--deep); transform: scale(1.2); }
+  .style-btn {
+    padding: 7px 14px; border-radius: 20px;
+    border: 2px solid #e8e8e8; background: white;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all .15s; font-family: 'Noto Sans KR', sans-serif;
+  }
+  .style-btn.selected {
+    border-color: var(--mint); background: var(--mint); color: white;
+  }
+
+  /* Character preview */
+  .char-preview-box {
+    background: linear-gradient(160deg, #f0fbf7, #e8f5ff);
+    border-radius: 20px; padding: 24px;
+    text-align: center;
+    border: 2px solid #d4f0e8;
+  }
+  .char-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    border: 3px solid var(--mint);
+    transition: all .3s;
+  }
+  .char-name-display {
+    font-weight: 900; font-size: 20px; color: var(--deep);
+    min-height: 28px;
+  }
+  .char-trait-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    justify-content: center; margin-top: 10px;
+  }
+  .trait-tag {
+    background: var(--mint); color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 12px;
+  }
+
+  .btn-next {
+    width: 100%;
+    background: linear-gradient(135deg, var(--mint) 0%, #3EC6A0 100%);
+    color: white; font-size: 18px; font-weight: 900;
+    border: none; padding: 18px; border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(91,200,175,.4);
+    transition: all .2s;
+    margin-top: 24px;
+    font-family: 'Noto Sans KR', sans-serif;
+    letter-spacing: 1px;
+  }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(91,200,175,.5); }
+
+  /* ── SCENARIO SELECTION ── */
+  #screen-scenario {
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+  #screen-scenario .page-title { color: white; }
+  #screen-scenario .page-sub { color: rgba(255,255,255,.6); }
+  #screen-scenario .step-bar { background: rgba(20,20,50,.85); }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; max-width: 900px; margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .scenario-card {
+    border-radius: 24px; overflow: hidden;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    border: 2px solid transparent;
+  }
+  .scenario-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  }
+  .scenario-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold), 0 16px 40px rgba(0,0,0,.5);
+  }
+
+  .sc-thumb {
+    width: 100%; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sc-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: inherit; filter: brightness(.7);
+  }
+  .sc-thumb-emoji { position: relative; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+
+  .sc1 .sc-thumb { background: linear-gradient(135deg, #1a3a2a, #2d5a3a); }
+  .sc2 .sc-thumb { background: linear-gradient(135deg, #1a1a1a, #3a2020); }
+  .sc3 .sc-thumb { background: linear-gradient(135deg, #1a0a3a, #3a1a6a); }
+  .sc4 .sc-thumb { background: linear-gradient(135deg, #0a1a3a, #0a3a6a); }
+  .sc5 .sc-thumb { background: linear-gradient(135deg, #2a1a0a, #5a3a0a); }
+
+  .sc-body {
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(10px);
+    padding: 18px 20px;
+  }
+  .sc-tag {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 10px;
+    display: inline-block; margin-bottom: 8px;
+  }
+  .sc1 .sc-tag { background: rgba(91,200,175,.2); color: var(--mint); }
+  .sc2 .sc-tag { background: rgba(255,80,80,.2); color: #ff7b7b; }
+  .sc3 .sc-tag { background: rgba(201,168,245,.2); color: var(--soft-purple); }
+  .sc4 .sc-tag { background: rgba(100,180,255,.2); color: #64B4FF; }
+  .sc5 .sc-tag { background: rgba(255,180,70,.2); color: var(--peach); }
+
+  .sc-name {
+    font-weight: 900; font-size: 18px; color: white;
+    margin-bottom: 6px;
+  }
+  .sc-desc { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6; }
+  .sc-difficulty {
+    display: flex; gap: 3px; margin-top: 10px;
+  }
+  .diff-star { font-size: 14px; }
+
+  /* ── GAME SCREEN ── */
+  #screen-game {
+    background: #0d0d1a;
+  }
+
+  .game-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255,255,255,.05);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .game-title-small {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px; color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .hint-counter {
+    display: flex; align-items: center; gap: 8px;
+    color: white;
+  }
+  .hint-orbs {
+    display: flex; gap: 4px;
+  }
+  .orb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    transition: all .3s;
+  }
+  .orb.solved { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .orb.current {
+    background: var(--mint);
+    box-shadow: 0 0 8px var(--mint);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(1.2)} }
+
+  .game-main {
+    max-width: 800px; margin: 0 auto;
+    padding: 20px 20px 100px;
+  }
+
+  .scene-box {
+    border-radius: 20px; overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.6);
+    position: relative;
+  }
+  .scene-visual {
+    min-height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; padding: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scene-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.6) 100%);
+  }
+  .scene-emoji { position: relative; z-index: 1; filter: drop-shadow(0 6px 20px rgba(0,0,0,.5)); }
+
+  .scene-text-block {
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(10px);
+    padding: 22px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .hint-number {
+    font-size: 11px; font-weight: 700;
+    color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .scene-narrative {
+    font-size: 16px; color: rgba(255,255,255,.9);
+    line-height: 1.85;
+    font-weight: 400;
+  }
+
+  .choices-area {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 20px;
+  }
+  .choice-btn {
+    background: rgba(255,255,255,.07);
+    border: 1.5px solid rgba(255,255,255,.15);
+    color: white; font-size: 15px; font-weight: 500;
+    padding: 16px 20px; border-radius: 14px;
+    cursor: pointer; text-align: left;
+    transition: all .2s; font-family: 'Noto Sans KR', sans-serif;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .choice-btn:hover {
+    background: rgba(255,255,255,.13);
+    border-color: var(--mint);
+    transform: translateX(4px);
+  }
+  .choice-btn.correct {
+    background: rgba(91,200,175,.2);
+    border-color: var(--mint);
+    animation: correct-flash .5s;
+  }
+  .choice-btn.wrong {
+    background: rgba(255,80,80,.2);
+    border-color: var(--coral);
+    animation: shake .4s;
+  }
+  .choice-btn:disabled { cursor: not-allowed; }
+  .choice-icon { font-size: 20px; }
+
+  @keyframes correct-flash {
+    0%,100%{background:rgba(91,200,175,.2)} 50%{background:rgba(91,200,175,.45)}
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 60%{transform:translateX(8px)}
+  }
+
+  .feedback-box {
+    background: rgba(255,255,255,.07);
+    border-radius: 14px; padding: 18px;
+    margin-top: 14px;
+    border-left: 4px solid var(--mint);
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn .4s; }
+  .feedback-box.wrong-fb { border-left-color: var(--coral); }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .feedback-text { color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.7; }
+
+  .btn-continue {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--peach) 100%);
+    color: var(--deep); font-size: 16px; font-weight: 900;
+    border: none; padding: 16px; border-radius: 50px;
+    cursor: pointer; margin-top: 14px;
+    box-shadow: 0 6px 20px rgba(255,200,0,.3);
+    transition: all .2s;
+    font-family: 'Noto Sans KR', sans-serif;
+    display: none;
+  }
+  .btn-continue.show { display: block; animation: fadeIn .4s; }
+  .btn-continue:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,200,0,.4); }
+
+  .player-tag {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.7); font-size: 13px; font-weight: 700;
+  }
+  .player-avatar-sm {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--mint); display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+    border: 2px solid var(--gold);
+  }
+
+  /* ── END SCREEN ── */
+  #screen-end {
+    background: linear-gradient(160deg, #0d0d1a 0%, #1a1a3a 100%);
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 20px;
+  }
+  .end-big-emoji { font-size: 100px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+  .end-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(36px, 8vw, 60px);
+    color: var(--gold); margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(255,200,0,.4);
+  }
+  .end-sub { font-size: 18px; color: rgba(255,255,255,.7); margin-bottom: 8px; }
+  .end-story { font-size: 15px; color: rgba(255,255,255,.5); margin-bottom: 40px; max-width: 420px; line-height: 1.7; }
+  .end-stats {
+    display: flex; gap: 24px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .end-stat {
+    background: rgba(255,255,255,.07);
+    border-radius: 20px; padding: 20px 28px;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .end-stat-val { font-size: 32px; font-weight: 900; color: var(--gold); }
+  .end-stat-label { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; }
+  .btn-restart {
+    background: linear-gradient(135deg, var(--coral), var(--peach));
+    color: white; font-size: 18px; font-weight: 900;
+    border: none; padding: 18px 48px; border-radius: 50px;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(255,80,80,.4);
+    transition: all .2s; font-family: 'Noto Sans KR', sans-serif;
+  }
+  .btn-restart:hover { transform: translateY(-3px); }
+
+  /* MISC */
+  .sparkle { display: inline-block; animation: spin 4s linear infinite; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  .loading-overlay {
+    position: fixed; inset: 0;
+    background: rgba(13,13,26,.9);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; flex-direction: column; gap: 16px;
+    display: none;
+  }
+  .loading-overlay.show { display: flex; }
+  .loading-spinner {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.1);
+    border-top-color: var(--gold);
+    animation: spin .8s linear infinite;
+  }
+  .loading-text { color: rgba(255,255,255,.7); font-size: 15px; font-weight: 700; }
+
+  @media (max-width: 500px) {
+    .trait-grid { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .step-line { width: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">스토리를 생성하는 중...</div>
+</div>
+
+<!-- ============== SCREEN 1: LANDING ============== -->
+<div class="screen active" id="screen-landing">
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+  <div class="stars-bg" id="starsContainer"></div>
+
+  <div class="title-block">
+    <div class="sub-eyebrow">✦ 나만의 이야기, 나만의 탈출!</div>
+    <div class="key-icon">🗝️</div>
+    <div class="logo-text">ESCAPE</div>
+    <div class="logo-sub">MS</div>
+    <div class="logo-tagline">MY SCENARIO, MY STORY</div>
+    <p class="landing-desc">
+      당신의 성향을 분석하여 오직 당신만을 위한 캐릭터를 생성하고,<br>
+      그 캐릭터로 원하는 시나리오 속 모험을 떠나보세요!
+    </p>
+    <div class="features-row">
+      <div class="feat-chip"><span>👤</span> 개인 맞춤 캐릭터</div>
+      <div class="feat-chip"><span>🧩</span> 높은 몰입도</div>
+      <div class="feat-chip"><span>⭐</span> 성장하는 이야기</div>
+      <div class="feat-chip"><span>🏆</span> 강한 만족감</div>
+    </div>
+    <button class="btn-start" onclick="goTo('character')">지금 바로 시작하기 🚀</button>
+  </div>
+</div>
+
+<!-- ============== SCREEN 2: CHARACTER ============== -->
+<div class="screen" id="screen-character">
+  <div class="step-bar">
+    <div class="step-pip active" id="pip1">1</div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-pip" id="pip2">2</div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-pip" id="pip3">3</div>
+    <span class="step-label" style="margin-left:8px">캐릭터 생성 → 시나리오 → 모험</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-badge">✦ STEP 01</div>
+    <div class="page-title">⭐ 캐릭터 생성 과정</div>
+    <p class="page-sub">나만의 특별한 캐릭터를 만들어보세요!</p>
+  </div>
+
+  <div class="char-form">
+    <!-- Name -->
+    <div class="form-section">
+      <div class="form-section-title"><div class="num">1</div> 이름 입력</div>
+      <input class="name-input" type="text" id="charName" placeholder="나의 캐릭터 이름을 입력하세요..."
+        oninput="updatePreview()" maxlength="12">
+    </div>
+
+    <!-- Personality -->
+    <div class="form-section">
+      <div class="form-section-title"><div class="num">2</div> 성향 분석</div>
+      <div class="trait-grid">
+        <div class="trait-item">
+          <label>🧠 논리력 <span class="trait-val" id="val-logic">5</span></label>
+          <input type="range" class="trait-slider" min="1" max="10" value="5" id="trait-logic" oninput="document.getElementById('val-logic').textContent=this.value;updatePreview()">
+        </div>
+        <div class="trait-item">
+          <label>❤️ 감수성 <span class="trait-val" id="val-emot">5</span></label>
+          <input type="range" class="trait-slider" min="1" max="10" value="5" id="trait-emot" oninput="document.getElementById('val-emot').textContent=this.value;updatePreview()">
+        </div>
+        <div class="trait-item">
+          <label>⚡ 행동력 <span class="trait-val" id="val-action">5</span></label>
+          <input type="range" class="trait-slider" min="1" max="10" value="5" id="trait-action" oninput="document.getElementById('val-action').textContent=this.value;updatePreview()">
+        </div>
+        <div class="trait-item">
+          <label>🔍 관찰력 <span class="trait-val" id="val-obs">5</span></label>
+          <input type="range" class="trait-slider" min="1" max="10" value="5" id="trait-obs" oninput="document.getElementById('val-obs').textContent=this.value;updatePreview()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Appearance -->
+    <div class="form-section">
+      <div class="form-section-title"><div class="num">3</div> 외모 설정</div>
+      <div class="appear-grid">
+        <div class="appear-group">
+          <label>머리 색상</label>
+          <div class="swatch-row">
+            <div class="swatch selected" style="background:#2C1A0E" data-group="hair" data-val="dark" onclick="selectSwatch(this,'hair')"></div>
+            <div class="swatch" style="background:#6B3F1A" data-group="hair" data-val="brown" onclick="selectSwatch(this,'hair')"></div>
+            <div class="swatch" style="background:#D4A843" data-group="hair" data-val="blonde" onclick="selectSwatch(this,'hair')"></div>
+            <div class="swatch" style="background:#E8E0D8" data-group="hair" data-val="silver" onclick="selectSwatch(this,'hair')"></div>
+            <div class="swatch" style="background:#CC3333" data-group="hair" data-val="red" onclick="selectSwatch(this,'hair')"></div>
+          </div>
+        </div>
+        <div class="appear-group">
+          <label>스타일</label>
+          <div class="swatch-row" style="flex-wrap:wrap">
+            <button class="style-btn selected" data-group="style" data-val="casual" onclick="selectStyle(this,'style')">캐주얼</button>
+            <button class="style-btn" data-group="style" data-val="formal" onclick="selectStyle(this,'style')">포멀</button>
+            <button class="style-btn" data-group="style" data-val="sporty" onclick="selectStyle(this,'style')">스포티</button>
+          </div>
+        </div>
+        <div class="appear-group">
+          <label>눈 색상</label>
+          <div class="swatch-row">
+            <div class="swatch selected" style="background:#3D2B1F" data-group="eye" data-val="brown" onclick="selectSwatch(this,'eye')"></div>
+            <div class="swatch" style="background:#1A3A5C" data-group="eye" data-val="blue" onclick="selectSwatch(this,'eye')"></div>
+            <div class="swatch" style="background:#2A5A2A" data-group="eye" data-val="green" onclick="selectSwatch(this,'eye')"></div>
+            <div class="swatch" style="background:#888" data-group="eye" data-val="gray" onclick="selectSwatch(this,'eye')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="form-section">
+      <div class="form-section-title"><div class="num">4</div> 캐릭터 미리보기</div>
+      <div class="char-preview-box">
+        <div class="char-avatar" id="charAvatar">🧑</div>
+        <div class="char-name-display" id="charNameDisplay">이름을 입력하세요</div>
+        <div class="char-trait-tags" id="charTraitTags">
+          <span class="trait-tag">논리적</span>
+          <span class="trait-tag">감성적</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-next" onclick="goToScenario()">캐릭터 완성! 시나리오 선택 →</button>
+  </div>
+</div>
+
+<!-- ============== SCREEN 3: SCENARIO ============== -->
+<div class="screen" id="screen-scenario">
+  <div class="step-bar" style="background:rgba(20,20,50,.85)">
+    <div class="step-pip done" id="pip1b">✓</div>
+    <div class="step-line done" id="line1b"></div>
+    <div class="step-pip active" id="pip2b">2</div>
+    <div class="step-line" id="line2b"></div>
+    <div class="step-pip" id="pip3b">3</div>
+    <span class="step-label" style="margin-left:8px;color:rgba(255,255,255,.5)">시나리오 선택</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-badge" style="background:linear-gradient(90deg,#C9A8F5,#9B59B6)">✦ STEP 02</div>
+    <div class="page-title">⭐ 다양한 시나리오를 선택해 모험을 떠나요! ⭐</div>
+    <p class="page-sub" style="color:rgba(255,255,255,.5)">원하는 세계관을 선택하세요</p>
+  </div>
+
+  <div class="scenario-grid">
+    <div class="scenario-card sc1" onclick="selectScenario('mystery')" id="sc-mystery">
+      <div class="sc-thumb"><div class="sc-thumb-emoji">🔬</div></div>
+      <div class="sc-body">
+        <div class="sc-tag">🔍 미스터리</div>
+        <div class="sc-name">미스터리 연구실</div>
+        <div class="sc-desc">사라진 단서를 추적하라! 실험실 속 숨겨진 진실을 파헤쳐보세요.</div>
+        <div class="sc-difficulty"><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span></div>
+      </div>
+    </div>
+    <div class="scenario-card sc2" onclick="selectScenario('thriller')" id="sc-thriller">
+      <div class="sc-thumb"><div class="sc-thumb-emoji">🚪</div></div>
+      <div class="sc-body">
+        <div class="sc-tag">😰 스릴러</div>
+        <div class="sc-name">스릴러 복도</div>
+        <div class="sc-desc">제한된 시간, 숨겨진 진실! 긴장감 넘치는 복도에서 탈출하세요.</div>
+        <div class="sc-difficulty"><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span></div>
+      </div>
+    </div>
+    <div class="scenario-card sc3" onclick="selectScenario('fantasy')" id="sc-fantasy">
+      <div class="sc-thumb"><div class="sc-thumb-emoji">📖</div></div>
+      <div class="sc-body">
+        <div class="sc-tag">✨ 판타지</div>
+        <div class="sc-name">판타지 마법서</div>
+        <div class="sc-desc">마법의 세계를 구원하라! 고대 마법서의 비밀을 풀어보세요.</div>
+        <div class="sc-difficulty"><span class="diff-star">⭐</span><span class="diff-star">⭐</span></div>
+      </div>
+    </div>
+    <div class="scenario-card sc4" onclick="selectScenario('sf')" id="sc-sf">
+      <div class="sc-thumb"><div class="sc-thumb-emoji">🤖</div></div>
+      <div class="sc-body">
+        <div class="sc-tag">🚀 SF</div>
+        <div class="sc-name">SF 기억 저장소</div>
+        <div class="sc-desc">기억을 해독하고 탈출하라! 미래 세계의 기억 저장소에서 살아남으세요.</div>
+        <div class="sc-difficulty"><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span></div>
+      </div>
+    </div>
+    <div class="scenario-card sc5" onclick="selectScenario('history')" id="sc-history">
+      <div class="sc-thumb"><div class="sc-thumb-emoji">🕰️</div></div>
+      <div class="sc-body">
+        <div class="sc-tag">⏳ 히스토리</div>
+        <div class="sc-name">히스토리 1890</div>
+        <div class="sc-desc">역사의 흐름을 바꿔라! 1890년대로 시간여행을 떠나보세요.</div>
+        <div class="sc-difficulty"><span class="diff-star">⭐</span><span class="diff-star">⭐</span><span class="diff-star">⭐</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== SCREEN 4: GAME ============== -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div class="game-title-small">🗝️ ESCAPE MS</div>
+    <div class="player-tag">
+      <div class="player-avatar-sm" id="gameAvatar">🧑</div>
+      <span id="gamePlayerName">플레이어</span>
+    </div>
+    <div class="hint-counter">
+      <span style="font-size:12px;color:rgba(255,255,255,.5);margin-right:4px">진행</span>
+      <div class="hint-orbs" id="hintOrbs"></div>
+    </div>
+  </div>
+
+  <div class="game-main">
+    <div class="scene-box" id="sceneBox">
+      <div class="scene-visual" id="sceneVisual">
+        <div class="scene-emoji" id="sceneEmoji">🔬</div>
+      </div>
+      <div class="scene-text-block">
+        <div class="hint-number" id="hintNumber">HINT 01 / 10</div>
+        <div class="scene-narrative" id="sceneNarrative">로딩 중...</div>
+      </div>
+    </div>
+
+    <div class="choices-area" id="choicesArea"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-text" id="feedbackText"></div>
+    </div>
+    <button class="btn-continue" id="btnContinue" onclick="nextHint()">계속 진행하기 →</button>
+  </div>
+</div>
+
+<!-- ============== SCREEN 5: END ============== -->
+<div class="screen" id="screen-end">
+  <div class="end-big-emoji" id="endEmoji">🎉</div>
+  <div class="end-title" id="endTitle">탈출 성공!</div>
+  <div class="end-sub" id="endSub">축하합니다!</div>
+  <div class="end-story" id="endStory">당신은 훌륭한 탐험가입니다.</div>
+  <div class="end-stats">
+    <div class="end-stat">
+      <div class="end-stat-val" id="statScenario">-</div>
+      <div class="end-stat-label">선택한 시나리오</div>
+    </div>
+    <div class="end-stat">
+      <div class="end-stat-val">10 / 10</div>
+      <div class="end-stat-label">해결한 단서</div>
+    </div>
+    <div class="end-stat">
+      <div class="end-stat-val" id="statScore">S</div>
+      <div class="end-stat-label">최종 등급</div>
+    </div>
+  </div>
+  <button class="btn-restart" onclick="restart()">🔄 새로운 모험 시작</button>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────
+const state = {
+  name: '',
+  traits: { logic:5, emot:5, action:5, obs:5 },
+  appearance: { hair:'dark', style:'casual', eye:'brown' },
+  scenario: null,
+  hints: [],
+  currentHint: 0,
+  wrongAnswers: 0,
+  startTime: null,
+  avatarEmoji: '🧑'
+};
+
+// ─── SCENARIO METADATA ───────────────────────────────────
+const scenarios = {
+  mystery: { name:'미스터리 연구실', emoji:'🔬', color:'#1a3a2a', accent:'#5BC8AF', bgGradient:'linear-gradient(135deg,#1a3a2a,#2d5a3a)' },
+  thriller: { name:'스릴러 복도', emoji:'🚪', color:'#1a1a1a', accent:'#FF7B7B', bgGradient:'linear-gradient(135deg,#1a1a1a,#3a2020)' },
+  fantasy: { name:'판타지 마법서', emoji:'📖', color:'#1a0a3a', accent:'#C9A8F5', bgGradient:'linear-gradient(135deg,#1a0a3a,#3a1a6a)' },
+  sf: { name:'SF 기억 저장소', emoji:'🤖', color:'#0a1a3a', accent:'#64B4FF', bgGradient:'linear-gradient(135deg,#0a1a3a,#0a3a6a)' },
+  history: { name:'히스토리 1890', emoji:'🕰️', color:'#2a1a0a', accent:'#FFB347', bgGradient:'linear-gradient(135deg,#2a1a0a,#5a3a0a)' }
+};
+
+const avatarMap = {
+  'dark-casual':'🧑','dark-formal':'🕴️','dark-sporty':'🏃',
+  'brown-casual':'👦','brown-formal':'👔','brown-sporty':'🤸',
+  'blonde-casual':'👱','blonde-formal':'🧑‍💼','blonde-sporty':'🏋️',
+  'silver-casual':'🧓','silver-formal':'👴','silver-sporty':'🏊',
+  'red-casual':'👩‍🦰','red-formal':'💼','red-sporty':'⚽'
+};
+
+// ─── NAVIGATION ──────────────────────────────────────────
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToScenario() {
+  const n = document.getElementById('charName').value.trim();
+  if (!n) { alert('캐릭터 이름을 입력해주세요! 😊'); return; }
+  state.name = n;
+  state.traits.logic = +document.getElementById('trait-logic').value;
+  state.traits.emot = +document.getElementById('trait-emot').value;
+  state.traits.action = +document.getElementById('trait-action').value;
+  state.traits.obs = +document.getElementById('trait-obs').value;
+  goTo('scenario');
+}
+
+function selectScenario(key) {
+  document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('sc-' + key).classList.add('selected');
+  state.scenario = key;
+  setTimeout(() => startGame(key), 400);
+}
+
+// ─── STAR BACKGROUND ─────────────────────────────────────
+function createStars() {
+  const c = document.getElementById('starsContainer');
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    d.className = 'star-dot';
+    d.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px`;
+    c.appendChild(d);
+  }
+}
+createStars();
+
+// ─── CHARACTER PREVIEW ───────────────────────────────────
+function updatePreview() {
+  const n = document.getElementById('charName').value.trim() || '이름을 입력하세요';
+  document.getElementById('charNameDisplay').textContent = n;
+  const key = `${state.appearance.hair}-${state.appearance.style}`;
+  state.avatarEmoji = avatarMap[key] || '🧑';
+  document.getElementById('charAvatar').textContent = state.avatarEmoji;
+
+  const l = +document.getElementById('trait-logic').value;
+  const e = +document.getElementById('trait-emot').value;
+  const a = +document.getElementById('trait-action').value;
+  const o = +document.getElementById('trait-obs').value;
+  const tags = [];
+  if (l >= 7) tags.push('논리적'); if (l <= 4) tags.push('직관적');
+  if (e >= 7) tags.push('감성적'); if (e <= 4) tags.push('이성적');
+  if (a >= 7) tags.push('행동파'); if (a <= 4) tags.push('신중한');
+  if (o >= 7) tags.push('관찰자'); if (o <= 4) tags.push('직진형');
+  if (!tags.length) tags.push('균형잡힌');
+  document.getElementById('charTraitTags').innerHTML = tags.map(t => `<span class="trait-tag">${t}</span>`).join('');
+}
+
+function selectSwatch(el, group) {
+  document.querySelectorAll(`.swatch[data-group="${group}"]`).forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  state.appearance[group] = el.dataset.val;
+  updatePreview();
+}
+
+function selectStyle(el, group) {
+  document.querySelectorAll(`.style-btn[data-group="${group}"]`).forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  state.appearance[group] = el.dataset.val;
+  updatePreview();
+}
+
+// ─── GAME ENGINE ─────────────────────────────────────────
+async function startGame(scenarioKey) {
+  const sc = scenarios[scenarioKey];
+  state.hints = [];
+  state.currentHint = 0;
+  state.wrongAnswers = 0;
+  state.startTime = Date.now();
+
+  document.getElementById('gamePlayerName').textContent = state.name;
+  document.getElementById('gameAvatar').textContent = state.avatarEmoji;
+
+  // Build hint orbs
+  const orbsEl = document.getElementById('hintOrbs');
+  orbsEl.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const o = document.createElement('div');
+    o.className = 'orb' + (i === 0 ? ' current' : '');
+    o.id = `orb-${i}`;
+    orbsEl.appendChild(o);
+  }
+
+  // Set scene background
+  document.getElementById('sceneVisual').style.background = sc.bgGradient;
+  document.getElementById('sceneEmoji').textContent = sc.emoji;
+
+  goTo('game');
+  showLoading('AI가 나만의 스토리를 만들고 있어요...');
+
+  try {
+    const hints = await generateAllHints(scenarioKey);
+    state.hints = hints;
+    hideLoading();
+    renderHint(0);
+  } catch(err) {
+    hideLoading();
+    state.hints = getFallbackHints(scenarioKey);
+    renderHint(0);
+  }
+}
+
+async function generateAllHints(scenarioKey) {
+  const sc = scenarios[scenarioKey];
+  const traitDesc = `논리력:${state.traits.logic}/10, 감수성:${state.traits.emot}/10, 행동력:${state.traits.action}/10, 관찰력:${state.traits.obs}/10`;
+
+  const prompt = `당신은 방탈출 게임 마스터입니다.
+캐릭터 이름: ${state.name}
+성향: ${traitDesc}
+시나리오: ${sc.name}
+
+이 캐릭터와 시나리오에 딱 맞는 방탈출 게임을 만들어주세요.
+총 10개의 힌트/단계를 JSON 배열로 반환하세요.
+
+각 힌트는 다음 구조를 가져야 합니다:
+{
+  "scene": "현재 장면 설명 (2-3문장, 몰입감 있게)",
+  "question": "이 장면에서 ${state.name}이(가) 해결해야 할 질문 또는 선택",
+  "choices": ["선택지1", "선택지2", "선택지3"],
+  "correct": 0,
+  "feedback_correct": "정답 시 피드백 (1-2문장)",
+  "feedback_wrong": "오답 시 힌트/피드백 (1-2문장)"
+}
+
+주의사항:
+- correct는 choices 배열의 인덱스 (0,1,2)
+- 스토리가 연결되어야 함 (점점 클라이맥스로)
+- 마지막(10번째)은 탈출 성공으로 끝나야 함
+- 캐릭터 성향을 반영한 스토리
+- 한국어로 작성
+- JSON 배열만 반환, 다른 텍스트 없이`;
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 4000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+
+  const data = await response.json();
+  const text = data.content.map(i => i.text || '').join('');
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+function renderHint(idx) {
+  const hint = state.hints[idx];
+  if (!hint) return;
+
+  document.getElementById('hintNumber').textContent = `HINT ${String(idx+1).padStart(2,'0')} / 10`;
+  document.getElementById('sceneNarrative').textContent = hint.scene;
+
+  // Update orbs
+  for (let i = 0; i < 10; i++) {
+    const orb = document.getElementById(`orb-${i}`);
+    if (!orb) continue;
+    orb.className = 'orb';
+    if (i < idx) orb.className = 'orb solved';
+    else if (i === idx) orb.className = 'orb current';
+  }
+
+  // Build choices
+  const area = document.getElementById('choicesArea');
+  area.innerHTML = `<div style="color:rgba(255,255,255,.7);font-size:15px;margin-bottom:4px;font-weight:700">💬 ${hint.question}</div>`;
+
+  hint.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-icon">${['🔑','🗺️','💡'][i]}</span>${c}`;
+    btn.onclick = () => handleChoice(i, idx, btn);
+    area.appendChild(btn);
+  });
+
+  // Reset feedback
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback-box';
+  document.getElementById('btnContinue').className = 'btn-continue';
+}
+
+function handleChoice(choiceIdx, hintIdx, btn) {
+  const hint = state.hints[hintIdx];
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedbackBox');
+
+  if (choiceIdx === hint.correct) {
+    btn.classList.add('correct');
+    fb.className = 'feedback-box show';
+    document.getElementById('feedbackText').textContent = '✅ ' + hint.feedback_correct;
+
+    const orb = document.getElementById(`orb-${hintIdx}`);
+    if (orb) orb.className = 'orb solved';
+
+    if (hintIdx === 9) {
+      setTimeout(() => showEnd(), 1200);
+    } else {
+      document.getElementById('btnContinue').className = 'btn-continue show';
+    }
+  } else {
+    btn.classList.add('wrong');
+    state.wrongAnswers++;
+    fb.className = 'feedback-box show wrong-fb';
+    document.getElementById('feedbackText').textContent = '❌ ' + hint.feedback_wrong;
+    setTimeout(() => {
+      buttons.forEach(b => { b.disabled = false; b.classList.remove('wrong'); });
+      fb.className = 'feedback-box';
+    }, 2000);
+  }
+}
+
+function nextHint() {
+  state.currentHint++;
+  renderHint(state.currentHint);
+}
+
+function showEnd() {
+  const sc = scenarios[state.scenario];
+  const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const grade = state.wrongAnswers <= 2 ? 'S' : state.wrongAnswers <= 5 ? 'A' : state.wrongAnswers <= 8 ? 'B' : 'C';
+
+  document.getElementById('endEmoji').textContent = sc.emoji + '🎉';
+  document.getElementById('endTitle').textContent = '탈출 성공!';
+  document.getElementById('endSub').textContent = `${state.name}님, 완벽한 탈출이에요!`;
+  document.getElementById('endStory').textContent = `${sc.name}에서 ${state.name}의 이야기가 마무리되었습니다. ${mins}분 ${secs}초만에 모든 단서를 해결했어요!`;
+  document.getElementById('statScenario').textContent = sc.name.split(' ')[0];
+  document.getElementById('statScore').textContent = grade;
+  goTo('end');
+}
+
+function restart() {
+  state.scenario = null;
+  state.hints = [];
+  state.currentHint = 0;
+  goTo('landing');
+}
+
+// ─── FALLBACK HINTS ──────────────────────────────────────
+function getFallbackHints(key) {
+  const templates = {
+    mystery: [
+      { scene:`${state.name}은(는) 잠긴 연구실 문 앞에 서 있다. 바닥에 혈흔 같은 붉은 액체가 흘러나와 있고, 조용해야 할 복도에서 이상한 소리가 들려온다.`, question:'먼저 무엇을 해야 할까?', choices:['문 손잡이를 돌려본다','주변을 자세히 살펴본다','즉시 도움을 요청한다'], correct:1, feedback_correct:'현명한 선택이에요! 바닥의 액체는 실험용 화합물임을 발견했습니다.', feedback_wrong:'서두르면 안 돼요. 먼저 상황을 파악해야 해요.'},
+      { scene:`연구실 안, 쓰러진 의자들 사이로 깨진 비커와 흩어진 메모지들이 보인다. 메모 중 하나에 숫자 코드가 적혀 있다: "3-7-2-???"`, question:'마지막 숫자를 알아내려면?', choices:['근처 화이트보드의 수식을 분석한다','임의로 숫자를 대입해본다','다른 곳에서 단서를 먼저 찾는다'], correct:0, feedback_correct:'화이트보드의 피보나치 수열에서 마지막 숫자는 1이었어요!', feedback_wrong:'체계적으로 접근해야 해요. 수학적 패턴을 찾아보세요.'},
+      { scene:`코드를 풀어 서랍을 열자 안에서 USB 드라이브가 나왔다. 연구실 컴퓨터는 켜져 있지만 비밀번호로 잠겨 있다. 모니터에 힌트가 보인다: "Dr.Kim의 생일"`, question:'비밀번호를 어디서 찾을까?', choices:['연구실 내 사진 액자를 확인한다','연구 노트를 뒤진다','모든 숫자를 시도한다'], correct:0, feedback_correct:'사진 액자 뒤에 1987이라는 숫자가 숨겨져 있었어요!', feedback_wrong:'개인정보는 개인적인 물건 근처에 있을 가능성이 높아요.'},
+      { scene:`컴퓨터에 접속하자 김 박사의 마지막 로그가 보인다. "실험이 예상치 못한 방향으로…" 갑자기 경보음이 울리기 시작한다. 화면에 카운트다운이 뜬다: 15분`, question:'${state.name}은 어떻게 해야 할까?', choices:['즉시 건물을 탈출한다','로그를 계속 읽는다','경보를 해제하는 방법을 찾는다'], correct:2, feedback_correct:'경보 패널을 발견했어요! 코드가 필요합니다.', feedback_wrong:'도망치는 건 나중에! 경보를 먼저 해결해야 해요.'},
+      { scene:`경보 패널 옆 벽에 4자리 숫자 잠금장치가 있다. 근처 포스트잇에 이런 메모가: "원소 주기율표: Na, He, Li, Be"`, question:'잠금 코드를 풀어라!', choices:['원소 번호: 11-2-3-4','원소 이름 첫 글자: N-H-L-B','원소 질량의 합'], correct:0, feedback_correct:'Na=11, He=2, Li=3, Be=4! 정확해요! 경보가 해제됐어요!', feedback_wrong:'원소 주기율표를 떠올려보세요. 숫자로 표현되는 것이 있죠.'},
+      { scene:`경보는 해제됐지만 실험실 환풍구에서 연기가 나오기 시작했다. 탈출구는 두 군데 - 실험실 뒷문과 천장 해치. 아래쪽에서 뭔가 부글거리는 소리가 들린다.`, question:'어느 방향으로 탈출할까?', choices:['뒷문으로 달린다','천장 해치를 이용한다','김 박사에게 연락을 시도한다'], correct:1, feedback_correct:'현명해요! 아래층에 화학물질이 유출된 걸 피할 수 있었어요.', feedback_wrong:'아래에서 들리는 소리가 심상치 않아요. 위로 가는 게 안전해요.'},
+      { scene:`천장 해치를 통해 다음 층으로 올라왔다. 여기는 보안 구역 - 잠긴 캐비닛들이 늘어서 있다. 한 캐비닛에 김 박사의 연구 결과물이 있을 것 같다.`, question:'올바른 캐비닛을 어떻게 찾을까?', choices:['모든 캐비닛 번호를 확인한다','컴퓨터 로그에서 본 파일명과 일치하는 것','가장 최근 사용된 흔적을 따른다'], correct:2, feedback_correct:'캐비닛 앞 먼지 흔적으로 최근 열린 것을 찾았어요!', feedback_wrong:'흔적을 주목해보세요. 사람들은 자주 쓰는 것에 흔적을 남겨요.'},
+      { scene:`캐비닛 안에서 충격적인 문서가 발견됐다. 이 연구소에서 불법 실험이 진행되고 있었다! 문서를 확보하고 탈출해야 한다. 하지만 CCTV가 있다.`, question:'CCTV를 피해 탈출하는 방법은?', choices:['CCTV 녹화 시스템을 해킹한다','CCTV 사각지대로 이동한다','증거를 사진으로 찍고 빨리 도망친다'], correct:1, feedback_correct:'천장 배관을 따라 CCTV 사각지대를 통과했어요!', feedback_wrong:'더 영리하게 행동해야 해요. 흔적을 남기지 않으면서요.'},
+      { scene:`사각지대를 통해 마지막 복도에 도달했다. 출구 문은 5자리 비밀번호로 잠겨 있다. 방금 발견한 문서의 연구 코드 번호가 "EXP-47291"라고 적혀 있다.`, question:'출구 비밀번호는?', choices:['47291','72914','92147'], correct:0, feedback_correct:'정확해요! 연구 코드에서 번호를 추출했어요!', feedback_wrong:'문서에서 발견한 번호를 다시 잘 보세요.'},
+      { scene:`${state.name}은(는) 드디어 문을 열고 바깥으로 나왔다! 손에는 불법 실험의 증거가 가득 담긴 문서가 들려 있다. 차가운 바깥 공기가 얼굴에 와 닿는다.`, question:'마지막으로 무엇을 해야 할까?', choices:['당국에 신고한다','혼자 해결하려 한다','증거를 인터넷에 공개한다'], correct:0, feedback_correct:'🎉 탈출 성공! 당국에 신고하여 정의를 실현했어요! 훌륭한 탐정이에요!', feedback_wrong:'혼자서는 이 큰 사건을 처리할 수 없어요.'}
+    ]
+  };
+
+  // Generate generic hints for other scenarios
+  if (templates[key]) return templates[key];
+
+  const sc = scenarios[key];
+  return Array.from({length:10},(_,i)=>({
+    scene:`[${sc.name}] 단계 ${i+1}: ${state.name}이(가) 새로운 단서를 발견했습니다. 주변을 살펴보니 세 가지 선택지가 보입니다.`,
+    question:'어떤 행동을 할까요?',
+    choices:['신중하게 분석한다','직접 행동으로 옮긴다','주변의 도움을 구한다'],
+    correct: i%3,
+    feedback_correct:'훌륭해요! 올바른 선택이에요!',
+    feedback_wrong:'다시 생각해보세요. 다른 방법을 시도해봐요.'
+  }));
+}
+
+// ─── LOADING ─────────────────────────────────────────────
+function showLoading(msg) {
+  document.getElementById('loadingText').textContent = msg;
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('show');
+}
+</script>
+</body>
+</html>
